@@ -508,14 +508,15 @@ progress::-moz-progress-bar { background: var(--carbon); }
 .doc-sheet ul, .doc-sheet ol { padding-left: 24px; }
 .doc-sheet li { margin-bottom: 8px; }
 .sheet-kicker { font: 700 14px/1.3 var(--f-label); text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-dim); margin: 0 0 var(--s1); }
-.doc-footer { margin: var(--s3) 0 0; text-align: center; font-size: 15px; color: var(--carbon-2); display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
+.doc-footer { margin: var(--s3) 0 0; text-align: center; font-size: 15px; color: var(--carbon-2); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 18px; }
 .doc-footer a { min-height: 44px; display: inline-flex; align-items: center; }
 .doc-sheet .btn-primary { margin-top: var(--s1); }
 .passos { counter-reset: passo; list-style: none; padding: 0 !important; }
 .passos li { counter-increment: passo; position: relative; padding: 2px 0 6px 46px; min-height: 34px; }
 .passos li::before { content: counter(passo); position: absolute; left: 0; top: 0; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: var(--carbon); color: var(--paper); border-radius: var(--r); font: 600 15px/1 var(--f-mono); }
-.ficha-tecnica { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1px; margin: var(--s2) 0; background: var(--rule-soft); border: 1px solid var(--rule-soft); }
-.ficha-tecnica div { background: var(--paper); padding: 10px 12px; }
+/* Lines drawn by the cells, not by the grid background: a short last row leaves blank paper, never a gray block. */
+.ficha-tecnica { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin: var(--s2) 0; border-top: 1px solid var(--rule-soft); border-left: 1px solid var(--rule-soft); }
+.ficha-tecnica div { background: var(--paper); padding: 10px 12px; border-right: 1px solid var(--rule-soft); border-bottom: 1px solid var(--rule-soft); }
 .ficha-tecnica dt { font: 700 12px/1.2 var(--f-label); text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-dim); }
 .ficha-tecnica dd { margin: 3px 0 0; font-size: 15px; }
 .nota { padding: var(--s2) var(--s3); background: var(--paper-2); border-left: 5px solid var(--carbon); }
