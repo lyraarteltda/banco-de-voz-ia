@@ -161,6 +161,11 @@
           <input id="files-input" class="sr-only" type="file" multiple accept="audio/*,video/*,.opus,.ogg,.oga,.m4a,.mp3,.wav,.aac,.flac,.webm,.mp4,.mov,.3gp">
         </div>
         <div id="fila" class="fila" aria-live="polite" hidden></div>
+        <div id="recusados" class="recusados" hidden>
+          <p class="recusados-titulo">Não abriram</p>
+          <ul id="recusados-lista" class="recusados-lista" aria-live="polite"></ul>
+          <button type="button" class="link-btn" id="recusados-fechar">Entendi, limpar a lista</button>
+        </div>
         <div id="vazio" class="vazio">
           <p class="vazio-titulo">Nenhuma amostra ainda.</p>
           <p>Comece pelos áudios que você já tem, ou vá direto para <button type="button" class="link-btn" data-ir="gravar">Gravar</button>: a gravação daqui sai sem compressão, que é o melhor material para o clone.</p>

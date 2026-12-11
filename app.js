@@ -171,13 +171,22 @@
       }
       return mono;
     }, function () {
-      throw new Error('Este navegador não conseguiu abrir o arquivo. Áudio .opus no Safari: use o Chrome. Vídeo: exporte só o áudio (.m4a ou .mp3) e tente de novo.');
+      throw new Error('o navegador não conseguiu abrir: o arquivo pode estar corrompido ou num formato que ele não lê. Áudio .opus no Safari: use o Chrome. Vídeo: exporte só o áudio (.m4a ou .mp3) e tente de novo.');
     });
   }
   function ehVideo(f) { return /^video\//.test(f.type || '') || /\.(mp4|mov|webm|3gp|m4v)$/i.test(f.name || ''); }
   function ehAudioOuVideo(f) { return /^(audio|video)\//.test(f.type || '') || /\.(opus|ogg|oga|m4a|mp3|wav|aac|flac|webm|mp4|mov|3gp|m4v|amr|wma)$/i.test(f.name || ''); }
 
   // ───────────────────────── fila de análise
+  var falhasLote = 0;
+  function recusa(nome, motivo) {
+    var li = el('li');
+    li.appendChild(el('strong', null, nome));
+    li.appendChild(document.createTextNode(' — ' + motivo));
+    $('#recusados-lista').appendChild(li);
+    $('#recusados').hidden = false;
+    falhasLote++;
+  }
   function adicionaArquivos(lista) {
     lista.forEach(function (f) { fila.push({ blob: f, nome: f.name || 'arquivo', origem: 'arquivo', video: ehVideo(f) }); });
     rodaFila();
@@ -186,12 +195,18 @@
     if (processando) return;
     var item = fila.shift();
     var caixa = $('#fila');
-    if (!item) { caixa.hidden = true; caixa.textContent = ''; return; }
+    if (!item) {
+      caixa.hidden = true; caixa.textContent = '';
+      // One notice per batch: the reasons stay in the list under the drop area (a toast per file replaced the previous one).
+      if (falhasLote) toast(falhasLote === 1 ? '1 arquivo não abriu: o motivo está na lista «Não abriram».' : falhasLote + ' arquivos não abriram: os motivos estão na lista «Não abriram».', true);
+      falhasLote = 0;
+      return;
+    }
     processando = true; caixa.hidden = false;
     function status(txt) { caixa.textContent = ''; caixa.appendChild(el('span', 'fila-rotulo', 'Medindo')); caixa.appendChild(el('span', 'fila-txt', item.nome + ' · ' + txt + (fila.length ? ' · mais ' + fila.length + ' na fila' : ''))); }
     status('abrindo…');
     analisaItem(item, status).then(function () { processando = false; rodaFila(); }, function (err) {
-      toast(item.nome + ': ' + err.message, true);
+      recusa(item.nome, err.message);
       processando = false; rodaFila();
     });
   }
@@ -741,9 +756,10 @@
     if (!lista) return;
     $('#pacote-titulo').textContent = 'O que vai no pacote para ' + p.nome;
     lista.textContent = '';
-    var acum = 0, cap = p.capSeg || Infinity;
+    var acum = 0, cap = p.capSeg || Infinity, entram = 0, teto = 0;
     usadas.forEach(function (a) {
       var s = limpaSeg(a), cabe = Math.max(0, Math.min(s, cap - acum)); acum += cabe;
+      if (cabe > 0) entram++; else teto++;
       var li = el('li', 'pacote-item' + (cabe <= 0 ? ' fora' : ''));
       li.appendChild(el('span', 'pacote-n', 'Amostra ' + n2(a.n)));
       li.appendChild(el('span', 'pacote-origem', rotuloOrigem(a)));
@@ -751,11 +767,14 @@
       li.appendChild(el('span', 'pacote-tempo', cabe <= 0 ? 'fica de fora (teto)' : cabe < s - 0.5 ? E.fmtTempo(cabe) + ' de ' + E.fmtTempo(s) : E.fmtTempo(s)));
       lista.appendChild(li);
     });
-    var fora = S.amostras.length - usadas.length;
-    var txt = usadas.length ? E.fmtTempo(c.total) + ' de áudio limpo, de ' + usadas.length + (usadas.length === 1 ? ' amostra' : ' amostras') + ', começando pelas aptas.' : 'Nenhuma amostra vai no pacote ainda.';
-    if (fora) txt += ' ' + fora + (fora === 1 ? ' amostra fica de fora.' : ' amostras ficam de fora.');
+    // Counts what really goes in: a sample past the platform's ceiling is out too (it used to be counted as in).
+    var descartadas = S.amostras.length - usadas.length, foraTxt = [];
+    var txt = entram ? E.fmtTempo(c.total) + ' de áudio limpo, de ' + entram + (entram === 1 ? ' amostra' : ' amostras') + ', começando pelas aptas.' : 'Nenhuma amostra vai no pacote ainda.';
+    if (descartadas) foraTxt.push(descartadas + (descartadas === 1 ? ' descartada ou marcada para não usar' : ' descartadas ou marcadas para não usar'));
+    if (teto) foraTxt.push(teto + (teto === 1 ? ' passa' : ' passam') + ' do teto de ' + E.fmtTempo(p.capSeg) + ' da plataforma');
+    if (foraTxt.length) txt += ' Ficam de fora: ' + foraTxt.join('; ') + '.';
     var est = estimativaArquivos(c.total);
-    if (usadas.length) txt += ' Serão ' + est + (est === 1 ? ' arquivo' : ' arquivos') + ' (até ' + E.fmtTempo(p.arquivoSeg) + ' cada).';
+    if (entram) txt += est === 1 ? ' Será 1 arquivo (até ' + E.fmtTempo(p.arquivoSeg) + ').' : ' Serão cerca de ' + est + ' arquivos (até ' + E.fmtTempo(p.arquivoSeg) + ' cada).';
     if (c.total < p.minSeg - 0.5 && usadas.length) txt += ' Atenção: abaixo do mínimo da plataforma (' + E.fmtTempo(p.minSeg) + ').';
     $('#pacote-resumo').textContent = txt;
     $('#montar-btn').disabled = !usadas.length;
@@ -765,7 +784,14 @@
     var ul = $('#guia-regras'); ul.textContent = ''; p.regras.forEach(function (g) { ul.appendChild(el('li', null, g)); });
     fonte($('#guia-fonte'), p);
   }
-  function estimativaArquivos(total) { var p = plat(); return total > 0 ? Math.max(1, Math.ceil(total / (p.arquivoSeg * 0.93))) : 0; }
+  // Same rules as the packer: files close at a pause before the limit (~93% of it), a leftover shorter than the
+  // platform's per-file minimum is dropped, and never more files than the platform takes.
+  function estimativaArquivos(total) {
+    var p = plat(); if (!(total > 0)) return 0;
+    var porArquivo = p.arquivoSeg * 0.93, n = Math.max(1, Math.ceil(total / porArquivo));
+    if (n > 1 && total - (n - 1) * porArquivo < (p.minArquivoSeg || 0)) n--;
+    return p.maxArquivos ? Math.min(n, p.maxArquivos) : n;
+  }
   function fonte(no, p) {
     no.textContent = '';
     if (!p.fonte) { no.textContent = 'Sem regra oficial para conferir: confira na sua plataforma.'; return; }
@@ -952,6 +978,7 @@
     dz.addEventListener('click', function (e) { if (e.target.closest('label, input, button')) return; $('#files-input').click(); });
     dz.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target === dz) { e.preventDefault(); $('#files-input').click(); } });
     $('#files-input').addEventListener('change', function (e) { adicionaArquivos(Array.prototype.slice.call(e.target.files || [])); e.target.value = ''; });
+    $('#recusados-fechar').addEventListener('click', function () { $('#recusados-lista').textContent = ''; $('#recusados').hidden = true; $('#dropzone').focus(); });
     $('#lista-amostras').addEventListener('click', onListaClick);
     $('#lista-amostras').addEventListener('change', onListaChange);
     $('#comodo-btn').addEventListener('click', testaComodo);
@@ -991,6 +1018,7 @@
     encerraTudo();
     ['#gate-email', '#gate-phone'].forEach(function (s) { var i = $(s); if (i) i.value = ''; });
     var ge = $('#gate-error'); if (ge) { ge.textContent = ''; ge.style.display = 'none'; }
+    var rl = $('#recusados-lista'); if (rl) { rl.textContent = ''; $('#recusados').hidden = true; }
   }, true);
 
   // A portaria (decorativa): a agulha grava uma impressão vocal de exemplo.
