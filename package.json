@@ -1,0 +1,7 @@
+{
+  "name": "banco-de-voz-ia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Banco de Voz IA — prepara o áudio de treino do clone de voz no navegador (Maestros da IA, BYOK opcional).",
+  "license": "UNLICENSED"
+}

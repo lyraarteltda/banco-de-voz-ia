@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre o Banco de Voz IA — Maestros da IA</title>
+  <meta name="description" content="Como funciona o Banco de Voz IA: mede os seus áudios, mostra os problemas no sonograma, grava o que falta e monta o pacote limpo para clonar a sua voz na ElevenLabs, HeyGen ou Fish Audio.">
+  <meta name="theme-color" content="#2b332e">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23f7f7f2'/%3E%3Cpath d='M5 16v1M8.5 12v9M12 8v16M15.5 13v6M19 6v20M22.5 11v10M26 14v4' stroke='%23121614' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M3 4.5h26' stroke='%23c4410f' stroke-width='1.8' stroke-dasharray='3 2'/%3E%3C/svg%3E">
+</head>
+<body class="doc-body">
+  <main class="doc-page">
+    <nav class="doc-nav" aria-label="Navegação"><a href="index.html">← Voltar para a ferramenta</a><a href="privacy-policy.html">Privacidade</a><a href="data-deletion.html">Exclusão de dados</a></nav>
+    <article class="sheet doc-sheet">
+      <p class="sheet-kicker">Sobre a ferramenta · Comunidade Maestros da IA</p>
+      <h1>Banco de Voz IA</h1>
+      <p>Um clone de voz é tão bom quanto o áudio que treina ele. O Banco de Voz IA é o laboratório que prepara esse áudio: você arrasta os seus áudios e vídeos, ele mede cada um e desenha o <strong>sonograma</strong> (a sua fala pela frequência e pelo tempo), marca em laranja o que atrapalha o clone, grava o que falta sem compressão e monta o pacote limpo, no tamanho e no formato que a plataforma pede.</p>
+      <p class="url-viva">https://bancodevoz.maestrosdaia.com</p>
+
+      <h2>Para quem é</h2>
+      <ul>
+        <li>Quem vai clonar a própria voz na <strong>ElevenLabs</strong>, na <strong>HeyGen</strong> ou no <strong>Fish Audio</strong> para narrar vídeos, avatares, cursos ou anúncios.</li>
+        <li>Quem já tentou e achou o clone abafado, robótico, com eco ou "lendo".</li>
+        <li>Quem tem muito áudio de WhatsApp e quer saber o que serve e o que não serve.</li>
+      </ul>
+
+      <h2>Passo a passo</h2>
+      <ol class="passos">
+        <li><strong>Escolha a plataforma do clone.</strong> O contador de fita mostra quanto áudio limpo você já tem, o mínimo e o ideal daquela plataforma.</li>
+        <li><strong>Arraste os seus áudios e vídeos</strong> na aba Amostras (WhatsApp, gravações do celular, vídeos). Cada um vira uma ficha com o sonograma, as medidas e um carimbo: <em>apta</em>, <em>com ressalva</em> ou <em>descartar</em>, com o motivo e o que fazer.</li>
+        <li><strong>Ouça o original e a versão limpa.</strong> Se a ferramenta marcou "outra voz" num trecho que é você, desligue o corte. Você decide o que entra: automático, usar ou não usar.</li>
+        <li><strong>Grave o que falta</strong> na aba Gravar. Primeiro teste o cômodo (3 segundos de silêncio), depois fale de improviso sobre as perguntas. A gravação sai sem compressão e sem o processamento automático do navegador.</li>
+        <li><strong>Plano com IA (opcional).</strong> Com a sua chave da OpenRouter, a IA monta as sessões de gravação que faltam, perguntas do seu nicho para falar de improviso, frases para o seu sotaque e um texto para testar o clone.</li>
+        <li><strong>Monte o pacote</strong> na aba Pacote: um .zip com os arquivos limpos (MP3 192 kbps ou WAV), o laudo com os sonogramas e o passo a passo da plataforma. É só enviar.</li>
+      </ol>
+
+      <h2>O que ele mede</h2>
+      <dl class="ficha-tecnica">
+        <div><dt>Banda</dt><dd>Até onde vai o som. Áudio de WhatsApp costuma cortar em 12 kHz (às vezes 8 kHz); ligação, em 3,4 kHz. Acima do corte, o clone perde o brilho da voz.</dd></div>
+        <div><dt>Fala/ruído</dt><dd>Quantos dB a sua fala fica acima do ruído do ambiente. O bom é 25 dB ou mais.</dd></div>
+        <div><dt>Volume</dt><dd>Volume médio em LUFS (norma ITU-R BS.1770) e o pico.</dd></div>
+        <div><dt>Estouro</dt><dd>Instantes em que o volume passou do máximo e a voz distorceu. O pacote corta esses instantes.</dd></div>
+        <div><dt>Eco</dt><dd>Quanto tempo o som do cômodo demora para sumir depois que você para de falar.</dd></div>
+        <div><dt>Entonação</dt><dd>Quanto o seu tom varia. Fala plana costuma ser leitura, e o clone herda.</dd></div>
+        <div><dt>Outra voz</dt><dd>Trechos com uma voz mais baixa e de tom bem diferente do seu (outra pessoa, TV, rádio).</dd></div>
+      </dl>
+      <p>A limpeza do pacote corta o começo e o fim sem fala, os estouros e os trechos com outra voz; encurta as pausas longas para meio segundo; tira o ronco grave e deixa a fala em -20 dB RMS com pico até -4 dB. Ela não inventa o que a gravação não tem: áudio abafado pela compressão continua abafado. Para isso, a ferramenta indica gravar de novo.</p>
+
+      <h2>O que cada plataforma pede</h2>
+      <ul>
+        <li><strong>ElevenLabs, clone instantâneo:</strong> pelo menos 1 minuto; o ideal é de 1 a 2 minutos; mais de 3 minutos quase não melhora.</li>
+        <li><strong>ElevenLabs, clone profissional:</strong> mínimo de 30 minutos; recomendado 1 hora, chegando perto de 3 horas.</li>
+        <li><strong>HeyGen, clone instantâneo:</strong> cerca de 1 minuto de fala clara, em um arquivo.</li>
+        <li><strong>HeyGen, clone profissional:</strong> mínimo de 20 minutos; o ideal é de 30 minutos a 2 horas; até 30 arquivos.</li>
+        <li><strong>Fish Audio:</strong> pelo menos 10 segundos por trecho; 1 a 2 minutos melhoram a fidelidade; até 20 arquivos.</li>
+      </ul>
+      <p class="hint">Regras conferidas na documentação de cada plataforma em 11/12/2026. Cada regra tem o link da fonte dentro da ferramenta.</p>
+
+      <h2>Privacidade e a sua chave</h2>
+      <p class="nota">O seu áudio <strong>não sai do seu navegador</strong>: a medição, o sonograma, a limpeza, a gravação e o .zip acontecem no seu computador ou celular. As amostras ficam guardadas só neste navegador, até você apagar.</p>
+      <p>A IA é opcional e só escreve o plano de gravação. Ela usa a <strong>sua própria chave da OpenRouter</strong>, que fica salva só neste navegador. Para a IA vão apenas os números da análise e as respostas que você escrever no formulário do plano, nunca o áudio.</p>
+      <p class="nota nota-laranja">Use só a sua voz, ou a de quem autorizou por escrito. Clonar a voz de outra pessoa sem autorização é proibido pelas plataformas e viola o direito dela à própria voz.</p>
+
+      <h2>Créditos</h2>
+      <p>O MP3 é gerado pelo LAME (lamejs, licença LGPL; o aviso está em <a href="vendor/LAME-LICENSE.txt">vendor/LAME-LICENSE.txt</a>). Fontes Sofia Sans Condensed, Public Sans e Azeret Mono, licença SIL Open Font (<a href="fonts/LICENSE.txt">fonts/LICENSE.txt</a>).</p>
+      <p><a class="btn-primary" href="index.html">Abrir o Banco de Voz IA</a></p>
+    </article>
+    <p class="doc-footer">Banco de Voz IA · Maestros da IA · <a href="privacy-policy.html">Privacidade</a><a href="data-deletion.html">Exclusão de dados</a><a href="https://comunidade.maestrosdaia.com" target="_blank" rel="noopener noreferrer">Comunidade Maestros da IA</a></p>
+  </main>
+</body>
+</html>

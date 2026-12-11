@@ -1,0 +1,7 @@
+Fontes servidas por este site, todas sob a SIL Open Font License 1.1 (https://openfontlicense.org):
+
+- Sofia Sans Condensed — Copyright 2019 The Sofia Sans Project Authors (https://github.com/lettersoup/Sofia-Sans)
+- Public Sans — Copyright 2015 The Public Sans Project Authors (https://github.com/uswds/public-sans)
+- Azeret Mono — Copyright 2021 The Azeret Project Authors (https://github.com/displaay/azeret)
+
+Subconjuntos "latin" baixados do Google Fonts em 11/12/2026, sem modificações.

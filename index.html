@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banco de Voz IA — Maestros da IA</title>
+  <meta name="description" content="O banco de voz para clonar a sua voz direito: arraste os áudios, veja o que cada um tem de bom e de ruim no sonograma, grave o que falta e baixe o pacote limpo no formato da ElevenLabs, HeyGen ou Fish Audio. Tudo no seu navegador.">
+  <meta name="theme-color" content="#2b332e">
+  <script src="gate-bootstrap.js"></script>
+  <link rel="preload" href="fonts/sofia-sans-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://gate.maestrosdaia.com">
+  <link rel="preload" href="https://gate.maestrosdaia.com/v1/membership-gate.js" as="script">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23f7f7f2'/%3E%3Cpath d='M5 16v1M8.5 12v9M12 8v16M15.5 13v6M19 6v20M22.5 11v10M26 14v4' stroke='%23121614' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M3 4.5h26' stroke='%23c4410f' stroke-width='1.8' stroke-dasharray='3 2'/%3E%3C/svg%3E">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.4 9.2a2.7 2.7 0 0 1 5.2.9c0 1.9-2.6 2.4-2.6 4.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11.3 11.7 20 3M16.5 6.5l2.5 2.5M14 9l2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1" fill="currentColor"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12v1M6 9v7M9 5v14M12 9v6M15 3v18M18 8v8M21 11v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.4L19 10l-5.2 1.7L12 17l-1.8-5.3L5 10l5.2-1.6zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <!-- PORTARIA: o membro entra pelo gate compartilhado (n8n) -->
+  <div id="gate-screen" class="screen active">
+    <div class="gate">
+      <div class="gate-instrument" aria-hidden="true">
+        <p class="plate-label">Sonógrafo · Modelo BV-25</p>
+        <div class="drum">
+          <div class="drum-paper">
+            <div class="drum-print"></div>
+            <div class="drum-scale"><span>8</span><span>6</span><span>4</span><span>2</span><span>0 kHz</span></div>
+          </div>
+          <div class="stylus"></div>
+        </div>
+        <p class="plate-caption">Impressão vocal: a fala desenhada pela frequência e pelo tempo. Tinta escura = mais energia.</p>
+      </div>
+      <div class="sheet gate-sheet">
+        <p class="kicker">Laboratório de voz · Comunidade Maestros da IA</p>
+        <h1 class="gate-title">Banco de Voz IA</h1>
+        <p class="subtitle">Prepare o áudio de treino do clone da sua voz. Arraste os seus áudios (WhatsApp, celular, vídeos), veja no sonograma o que cada um tem de bom e de ruim, grave o que falta e baixe o pacote limpo no formato da ElevenLabs, HeyGen ou Fish Audio. O áudio não sai do seu navegador.</p>
+        <p class="community-badge"><svg aria-hidden="true"><use href="#i-shield"/></svg>Exclusivo para membros da Comunidade Maestros da IA</p>
+
+        <form id="gate-form" class="gate-form" novalidate>
+          <p class="gate-checking-note" aria-live="polite">Conferindo o seu acesso…</p>
+          <div class="form-group">
+            <label for="gate-email">Seu e-mail cadastrado</label>
+            <input type="email" id="gate-email" placeholder="seu@email.com" autocomplete="email" inputmode="email">
+          </div>
+          <div class="form-group">
+            <label for="gate-phone">Seu WhatsApp (com DDD)</label>
+            <input type="tel" id="gate-phone" placeholder="11999999999" autocomplete="tel" inputmode="tel">
+          </div>
+          <p class="gate-or">Basta um dos dois.</p>
+          <button type="submit" id="gate-submit" class="btn-primary btn-wide">
+            <span class="btn-text">Verificar acesso</span>
+            <span class="btn-loading">Verificando…</span>
+          </button>
+          <p id="gate-error" class="error-message" role="alert"></p>
+        </form>
+
+        <p class="gate-footer">Ainda não é membro? <a href="https://comunidade.maestrosdaia.com" target="_blank" rel="noopener noreferrer">Conheça a Comunidade Maestros da IA</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAVE (BYOK): opcional — só o plano de gravação usa IA -->
+  <div id="key-screen" class="screen">
+    <div class="keywrap">
+      <div class="sheet key-sheet">
+        <p class="kicker">Acessório opcional · a sua chave</p>
+        <h2>A sua chave da OpenRouter (opcional)</h2>
+        <p class="subtitle">Sem chave, a ferramenta já mede os áudios, mostra os problemas no sonograma, limpa, grava e monta o pacote. A chave serve só para o <strong>plano de gravação com IA</strong>: as sessões, as perguntas do seu nicho para falar de improviso, as frases para o seu sotaque e o texto para testar o clone. Para a IA vão só os números da análise e as suas respostas, nunca o áudio. A chave fica só neste navegador.</p>
+
+        <div id="key-inputs" class="key-inputs"></div>
+
+        <div class="form-group">
+          <label for="key-model-select">Modelo que escreve o plano</label>
+          <select id="key-model-select" class="select"></select>
+          <p class="hint">Dá para trocar depois. Há modelos grátis no fim da lista.</p>
+        </div>
+
+        <div class="key-actions">
+          <button id="key-continue" class="btn-primary" type="button" disabled>Entrar com a chave</button>
+          <button id="key-skip" class="btn-secondary" type="button">Seguir sem chave</button>
+        </div>
+
+        <details class="key-info">
+          <summary>Como consigo uma chave da OpenRouter?</summary>
+          <div class="key-info-content">
+            <p>Entre em <strong>openrouter.ai/keys</strong>, crie uma conta e clique em <em>Create Key</em>. Uma chave alcança Claude, GPT, Gemini, DeepSeek e os modelos grátis.</p>
+            <p>Um plano de gravação custa menos de um centavo de dólar nos modelos baratos. Os modelos grátis têm limite de uso por minuto e o provedor pode guardar o texto enviado.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- O LABORATÓRIO -->
+  <div id="app-screen" class="screen">
+    <header class="app-header">
+      <div class="brand">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-wave"/></svg>
+        <div>
+          <p class="brand-name">Banco de Voz IA</p>
+          <p class="brand-sub">Sonógrafo para o clone da sua voz</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="manage-keys-btn" class="btn-chip" type="button"><svg aria-hidden="true"><use href="#i-key"/></svg><span id="key-chip-label">Chave e modelo</span></button>
+        <a class="btn-icon" href="about.html" title="Sobre o Banco de Voz IA" aria-label="Sobre o Banco de Voz IA"><svg aria-hidden="true"><use href="#i-help"/></svg></a>
+        <button id="logout-btn" class="btn-icon" type="button" title="Sair" aria-label="Sair"><svg aria-hidden="true"><use href="#i-exit"/></svg></button>
+      </div>
+    </header>
+
+    <main class="lab">
+      <!-- Alvo + contador de fita -->
+      <section class="console" aria-labelledby="console-title">
+        <h2 id="console-title" class="sr-only">Alvo e minutos aproveitáveis</h2>
+        <div class="alvo">
+          <label for="plataforma-select" class="rotulo">Plataforma do clone</label>
+          <select id="plataforma-select" class="select"></select>
+          <p id="alvo-resumo" class="alvo-resumo"></p>
+          <p id="alvo-fonte" class="fonte"></p>
+        </div>
+        <div class="fita" aria-live="polite">
+          <p class="rotulo">Aproveitável no pacote</p>
+          <p class="fita-numero"><span id="fita-valor" class="fita-valor">0:00</span> <span class="fita-de">de <span id="fita-alvo">2:00</span> ideais</span></p>
+          <div id="fita-barra" class="fita-barra" role="meter" aria-label="Minutos aproveitáveis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span id="fita-apta" class="fita-apta"></span><span id="fita-ressalva" class="fita-ressalva"></span>
+            <span id="marca-min" class="marca"><span>mín.</span></span><span id="marca-alvo" class="marca marca-alvo"><span>ideal</span></span>
+          </div>
+          <p id="fita-legenda" class="fita-legenda"></p>
+        </div>
+      </section>
+
+      <nav class="abas" role="tablist" aria-label="Etapas">
+        <button type="button" class="aba" role="tab" id="aba-amostras" aria-controls="painel-amostras" aria-selected="true" data-aba="amostras"><span class="aba-n">1</span>Amostras</button>
+        <button type="button" class="aba" role="tab" id="aba-gravar" aria-controls="painel-gravar" aria-selected="false" data-aba="gravar"><span class="aba-n">2</span>Gravar</button>
+        <button type="button" class="aba" role="tab" id="aba-plano" aria-controls="painel-plano" aria-selected="false" data-aba="plano"><span class="aba-n">3</span>Plano com IA</button>
+        <button type="button" class="aba" role="tab" id="aba-pacote" aria-controls="painel-pacote" aria-selected="false" data-aba="pacote"><span class="aba-n">4</span>Pacote</button>
+      </nav>
+
+      <!-- 1. AMOSTRAS -->
+      <section id="painel-amostras" class="painel" role="tabpanel" aria-labelledby="aba-amostras" data-painel="amostras">
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-describedby="dz-dica">
+          <svg aria-hidden="true"><use href="#i-upload"/></svg>
+          <p class="dz-titulo">Arraste aqui os seus áudios e vídeos</p>
+          <p id="dz-dica" class="dz-dica">Áudio de WhatsApp (.opus, .ogg), .m4a, .mp3, .wav, .aac, .flac e vídeos (.mp4, .mov, .webm). Até 15 minutos por arquivo. Só a sua voz, ou a de quem autorizou por escrito.</p>
+          <label class="btn-secondary dz-botao" for="files-input">Escolher arquivos</label>
+          <input id="files-input" class="sr-only" type="file" multiple accept="audio/*,video/*,.opus,.ogg,.oga,.m4a,.mp3,.wav,.aac,.flac,.webm,.mp4,.mov,.3gp">
+        </div>
+        <div id="fila" class="fila" aria-live="polite" hidden></div>
+        <div id="vazio" class="vazio">
+          <p class="vazio-titulo">Nenhuma amostra ainda.</p>
+          <p>Comece pelos áudios que você já tem, ou vá direto para <button type="button" class="link-btn" data-ir="gravar">Gravar</button>: a gravação daqui sai sem compressão, que é o melhor material para o clone.</p>
+        </div>
+        <div id="lista-amostras" class="lista-amostras"></div>
+      </section>
+
+      <!-- 2. GRAVAR -->
+      <section id="painel-gravar" class="painel" role="tabpanel" aria-labelledby="aba-gravar" data-painel="gravar" hidden>
+        <div class="gravador sheet">
+          <div class="gravador-topo">
+            <div class="form-group mic-group">
+              <label for="mic-select">Microfone</label>
+              <select id="mic-select" class="select"><option value="">Microfone padrão</option></select>
+            </div>
+            <div class="comodo">
+              <button id="comodo-btn" class="tecla" type="button">Testar o cômodo (3 s em silêncio)</button>
+              <p id="comodo-resultado" class="leitura-comodo" aria-live="polite">Fique em silêncio por 3 segundos e veja quanto ruído o cômodo tem.</p>
+            </div>
+          </div>
+          <div class="ao-vivo">
+            <div class="vivo-papel">
+              <canvas id="sonograma-vivo" class="sonograma-vivo" width="900" height="160" aria-label="Sonograma ao vivo do microfone"></canvas>
+              <div class="escala-khz" aria-hidden="true"><span>16</span><span>12</span><span>8</span><span>4</span><span>0 kHz</span></div>
+            </div>
+            <div class="vu" aria-hidden="true">
+              <div class="vu-trilho"><span id="vu-nivel" class="vu-nivel"></span><span class="vu-ideal"></span></div>
+              <span id="vu-pico" class="vu-pico">Pico</span>
+            </div>
+          </div>
+          <div class="gravador-controles">
+            <button id="rec-btn" class="tecla tecla-rec" type="button"><span class="rec-ponto" aria-hidden="true"></span><span id="rec-rotulo">Gravar</span></button>
+            <span id="rec-tempo" class="rec-tempo" aria-live="off">0:00</span>
+            <p id="rec-status" class="rec-status" aria-live="polite">O microfone só liga quando você aperta Gravar. Eco, ruído e ganho automáticos do navegador ficam desligados: o que entra é a sua voz como ela é.</p>
+          </div>
+          <div class="roteiro">
+            <p class="rotulo">Fale sobre</p>
+            <p id="pergunta" class="pergunta"></p>
+            <div class="roteiro-acoes">
+              <button id="outra-pergunta" class="tecla tecla-clara" type="button">Outra pergunta</button>
+              <span class="dica-roteiro">Fale de improviso, como se explicasse a um amigo. Não leia. Um palmo entre a boca e o microfone.</span>
+            </div>
+            <details class="frases">
+              <summary>Frases para o sotaque (leia em voz alta, no seu jeito)</summary>
+              <ul id="frases-lista" class="frases-lista"></ul>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PLANO COM IA -->
+      <section id="painel-plano" class="painel" role="tabpanel" aria-labelledby="aba-plano" data-painel="plano" hidden>
+        <div class="plano-grade">
+          <form id="plano-form" class="sheet plano-form" novalidate>
+            <p class="kicker">Plano de gravação</p>
+            <h2>O que falta gravar, e como</h2>
+            <p class="hint">Para a IA vão só os números da análise e estas respostas. O áudio nunca vai.</p>
+            <div class="form-group">
+              <label for="pl-uso">Para que você vai usar a voz clonada?</label>
+              <input id="pl-uso" type="text" maxlength="200" placeholder="Ex.: vídeos curtos sobre finanças no Instagram">
+            </div>
+            <div class="form-group">
+              <label for="pl-nicho">Seu nicho ou assunto principal</label>
+              <input id="pl-nicho" type="text" maxlength="160" placeholder="Ex.: educação financeira para casais">
+            </div>
+            <div class="form-group">
+              <label for="pl-sotaque">De onde é o seu sotaque?</label>
+              <input id="pl-sotaque" type="text" maxlength="120" placeholder="Ex.: interior de SP, gaúcho, carioca">
+            </div>
+            <div class="form-group">
+              <label for="pl-estilo">Como você fala nos vídeos?</label>
+              <select id="pl-estilo" class="select">
+                <option value="conversa">Conversa descontraída</option>
+                <option value="professor">Explicando como professor</option>
+                <option value="vendas">Vendendo com energia</option>
+                <option value="calmo">Calmo e pausado</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pl-onde">Onde você vai gravar?</label>
+              <input id="pl-onde" type="text" maxlength="160" placeholder="Ex.: no quarto, com o celular">
+            </div>
+            <div class="plano-acoes">
+              <button id="plano-btn" class="tecla" type="submit"><svg aria-hidden="true"><use href="#i-spark"/></svg>Gerar o plano de gravação</button>
+              <button id="plano-parar" class="tecla tecla-clara" type="button" hidden>Parar</button>
+            </div>
+            <p id="plano-status" class="plano-status" aria-live="polite"></p>
+            <p class="hint">Modelo: <span id="plano-modelo">—</span> · <button type="button" class="link-btn" id="plano-trocar">trocar</button></p>
+          </form>
+          <div id="plano-saida" class="sheet plano-saida">
+            <p class="kicker">Protocolo</p>
+            <p class="vazio-plano">O plano aparece aqui: o diagnóstico, as sessões, as perguntas do seu nicho para falar de improviso, as frases para o seu sotaque e o texto para testar o clone pronto.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PACOTE -->
+      <section id="painel-pacote" class="painel" role="tabpanel" aria-labelledby="aba-pacote" data-painel="pacote" hidden>
+        <div class="pacote-grade">
+          <div class="sheet pacote-folha">
+            <p class="kicker">Pacote para a plataforma</p>
+            <h2 id="pacote-titulo">O que vai no pacote</h2>
+            <p id="pacote-resumo" class="pacote-resumo"></p>
+            <ol id="pacote-lista" class="pacote-lista"></ol>
+            <fieldset class="formato">
+              <legend>Formato dos arquivos</legend>
+              <label class="opcao"><input type="radio" name="formato" value="mp3" checked> <span><strong>MP3 192 kbps</strong> · o formato que a ElevenLabs recomenda; arquivos pequenos</span></label>
+              <label class="opcao"><input type="radio" name="formato" value="wav"> <span><strong>WAV sem perda</strong> · 16 bits, 44,1 kHz, mono; até 10 MB por arquivo</span></label>
+            </fieldset>
+            <div class="form-group">
+              <label for="nome-voz">Nome da voz (vai no nome dos arquivos)</label>
+              <input id="nome-voz" type="text" maxlength="40" placeholder="minha-voz">
+            </div>
+            <p class="hint">A limpeza: corta o começo e o fim sem fala, os instantes estourados e os trechos com outra voz; encurta pausas longas para meio segundo; tira o ronco grave; deixa o volume da fala em -20 dB RMS com pico até -4 dB.</p>
+            <div class="pacote-acoes">
+              <button id="montar-btn" class="tecla tecla-grande" type="button"><svg aria-hidden="true"><use href="#i-download"/></svg>Montar o pacote (.zip)</button>
+              <button id="montar-parar" class="tecla tecla-clara" type="button" hidden>Parar</button>
+            </div>
+            <div id="montagem" class="montagem" hidden>
+              <progress id="montagem-barra" max="100" value="0"></progress>
+              <p id="montagem-status" class="montagem-status" aria-live="polite"></p>
+            </div>
+            <p id="pacote-pronto" class="pacote-pronto" hidden></p>
+          </div>
+          <div class="sheet guia">
+            <p class="kicker">Como enviar</p>
+            <h2 id="guia-titulo">Na plataforma</h2>
+            <ol id="guia-passos" class="guia-passos"></ol>
+            <ul id="guia-regras" class="guia-regras"></ul>
+            <p id="guia-fonte" class="fonte"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Banco de Voz IA · Maestros da IA · O seu áudio é medido e limpo só neste navegador.</p>
+      <p class="footer-links"><a href="privacy-policy.html">Privacidade</a><a href="data-deletion.html">Exclusão de dados</a><a href="about.html">Sobre</a><button id="wipe-btn" class="link-btn" type="button">Apagar meus dados deste navegador</button></p>
+    </footer>
+  </div>
+
+  <div id="key-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="key-modal-title" hidden>
+    <div class="modal-overlay"></div>
+    <div class="modal-box sheet">
+      <div class="modal-head">
+        <h3 id="key-modal-title">Chave e modelo</h3>
+        <button id="modal-close" class="btn-icon" type="button" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div id="modal-key-inputs" class="key-inputs"></div>
+      <div class="form-group">
+        <label for="model-select-modal">Modelo que escreve o plano</label>
+        <select id="model-select-modal" class="select"></select>
+      </div>
+      <div class="modal-actions">
+        <button id="modal-save" class="btn-primary" type="button">Pronto</button>
+        <button id="modal-clear" class="btn-danger" type="button">Apagar a chave deste navegador</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="voz-engine.js"></script>
+  <script src="voz-ia.js"></script>
+  <script src="config.js"></script>
+  <script src="kill-switch.js"></script>
+  <script src="rate-limiter.js"></script>
+  <script src="https://gate.maestrosdaia.com/v1/membership-gate.js"></script>
+  <script src="api-key-manager.js"></script>
+  <script src="feedback-widget.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
