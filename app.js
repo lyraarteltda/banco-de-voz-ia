@@ -751,9 +751,23 @@
   }
 
   // ───────────────────────── pacote
+  // A built pack belongs to what went into it: platform, format, the samples in use with their cuts, and the plan.
+  // When any of these changes, the old link would hand over a pack that no longer matches the screen (COR-129).
+  var assinaturaPronta = null;
+  function assinaturaPacote() {
+    return [S.plataforma, S.formato, S.plano ? 1 : 0].concat(amostrasUsadas().map(function (a) { return a.id + ':' + opDa(a).cortarFundo; })).join('|');
+  }
+  function invalidaPacote() {
+    if (!urlZip || assinaturaPacote() === assinaturaPronta) return;
+    URL.revokeObjectURL(urlZip); urlZip = null; assinaturaPronta = null;
+    var pronto = $('#pacote-pronto'); pronto.hidden = true; pronto.textContent = '';
+    $('#montagem-barra').hidden = true;
+    $('#montagem-status').textContent = 'A plataforma, o formato ou as amostras mudaram depois que o pacote ficou pronto. Monte de novo para baixar o pacote certo.';
+  }
   function renderPacote() {
     var p = plat(), usadas = amostrasUsadas(), c = contas(), lista = $('#pacote-lista');
     if (!lista) return;
+    invalidaPacote();
     $('#pacote-titulo').textContent = 'O que vai no pacote para ' + p.nome;
     lista.textContent = '';
     var acum = 0, cap = p.capSeg || Infinity, entram = 0, teto = 0;
@@ -851,8 +865,9 @@
     S.nomeVoz = $('#nome-voz').value.trim(); salva();
     var nome = E.slug(S.nomeVoz || 'minha-voz', 30), formato = S.formato, arquivos = [], fechados = [];
     var btn = $('#montar-btn'), parar = $('#montar-parar'), caixa = $('#montagem'), barra = $('#montagem-barra'), st = $('#montagem-status'), pronto = $('#pacote-pronto');
-    btn.disabled = true; parar.hidden = false; caixa.hidden = false; pronto.hidden = true; pararMontagem = false; barra.value = 0;
+    btn.disabled = true; parar.hidden = false; caixa.hidden = false; pronto.hidden = true; pararMontagem = false; barra.value = 0; barra.hidden = false;
     if (urlZip) { URL.revokeObjectURL(urlZip); urlZip = null; }
+    var assinatura = assinaturaPacote(); assinaturaPronta = null;
     var emp = new E.Empacotador({ fs: FS, limiteSeg: p.arquivoSeg, capSeg: p.capSeg, minArquivoSeg: p.minArquivoSeg, aoFechar: function (a) { fechados.push(a); } });
     function grava(a) {
       var k = arquivos.length + 1, base = 'audios/' + nome + '-' + n2(k);
@@ -906,7 +921,9 @@
       pronto.appendChild(link);
       pronto.appendChild(el('p', 'pronto-txt', audios.length + (audios.length === 1 ? ' arquivo' : ' arquivos') + ' de áudio, ' + E.fmtTempo(seg) + ' de fala limpa, mais o laudo' + (S.plano ? ' e o plano' : '') + '. Abra o LEIA-ME.txt para o passo a passo da ' + p.nome + '.'));
       pronto.hidden = false; barra.value = 100; st.textContent = 'Pacote pronto.';
+      assinaturaPronta = assinatura;
       link.focus();
+      invalidaPacote(); // something changed while it was being built
     }).catch(function (err) {
       st.textContent = err && err.parado ? 'Montagem parada. Nada foi baixado.' : (err.message || 'Não deu para montar o pacote.');
       if (!(err && err.parado)) toast(st.textContent, true);
@@ -988,7 +1005,7 @@
     $('#plano-parar').addEventListener('click', function () { if (ctrlIA) ctrlIA.abort(); });
     $('#plano-trocar').addEventListener('click', function () { $('#manage-keys-btn').click(); });
     ['#pl-uso', '#pl-nicho', '#pl-sotaque', '#pl-estilo', '#pl-onde'].forEach(function (s) { $(s).addEventListener('change', function () { lePlanoForm(); salva(); }); });
-    $$('input[name="formato"]').forEach(function (r) { r.addEventListener('change', function () { if (r.checked) { S.formato = r.value; salva(); } }); });
+    $$('input[name="formato"]').forEach(function (r) { r.addEventListener('change', function () { if (r.checked) { S.formato = r.value; salva(); invalidaPacote(); } }); });
     $('#nome-voz').addEventListener('change', function () { S.nomeVoz = this.value.trim(); salva(); });
     $('#montar-btn').addEventListener('click', montaPacote);
     $('#montar-parar').addEventListener('click', function () { pararMontagem = true; });
